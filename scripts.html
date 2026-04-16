@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Script Cloud - Beulrock SS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- CSS Tambahan Khusus Halaman Scripts -->
+    <style>
+        /* Menggunakan Variabel dari style.css agar Konsisten Tema Merah */
+        :root {
+            --script-card-bg: var(--bg-glass);
+        }
+
+        body {
+            background-color: var(--bg-body);
+        }
+        
+        /* Aktifkan Background Skull */
+        body.bg-image-enabled {
+            background-image: url('f5c57c5f-0209-4292-b7e8-f30aa3d705ab.jpg'), var(--gradient-bg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: hard-light;
+        }
+
+        /* Header Section */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0;
+        }
+        
+        .page-title p { margin: 0; color: var(--text-muted); }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-item {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .stat-icon {
+            width: 40px; height: 40px;
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--primary);
+            border-radius: 8px;
+            display: grid; place-items: center;
+        }
+        .stat-value { font-size: 1.5rem; font-weight: 700; color: white; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 1rem 0;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: var(--primary); }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; width: 100%; height: 3px;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Scripts Grid */
+        .scripts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .script-card {
+            background: var(--script-card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .script-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .script-header {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1a2e;
+            position: relative;
+            background-image: linear-gradient(135deg, #1a0505, #000000);
+        }
+
+        .verified-badge {
+            position: absolute;
+            top: 12px; right: 12px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .script-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .script-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+            display: flex; justify-content: space-between; align-items: flex-start;
+        }
+
+        .script-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .script-meta {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex; gap: 10px;
+        }
+
+        .script-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 0.6rem;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            display: flex; align-items: center; justify-content: center; gap: 5px;
+        }
+
+        .btn-execute {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+        }
+        .btn-execute:hover { filter: brightness(1.2); }
+
+        .btn-edit { background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); }
+        .btn-edit:hover { background: rgba(255,255,255,0.1); }
+
+        .btn-delete { background: transparent; color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+        .btn-delete:hover { background: rgba(239,68,68,0.1); }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.2s; }
+
+        .modal-box {
+            background: #0a0505;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 50px rgba(220, 38, 38, 0.2);
+            width: 90%; max-width: 600px;
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 1rem;
+        }
+
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .scripts-grid { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="bg-image-enabled">
+    <div class="container">
+        <nav class="navbar">
+            <a href="dashboard.html" class="logo">
+                <i class="fas fa-skull" style="color:var(--primary); margin-right:10px;"></i> BEULROCK
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="games.html">Games</a>
+                <a href="executor.html">Executor</a>
+                <a href="scripts.html" class="active">Script Cloud</a>
+                <a href="#" id="logoutBtn" class="btn-outline">Logout</a>
+            </div>
+        </nav>
+
+        <!-- Header & Stats -->
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Script Cloud</h1>
+                <p>Manage your private and verified scripts.</p>
+            </div>
+            <button id="createScriptBtn" class="btn-primary">
+                <i class="fas fa-plus"></i> New Script
+            </button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                <div>
+                    <div class="stat-value" id="totalScripts">0</div>
+                    <div class="stat-label">Total Scripts</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon" style="color:#10b981; background:rgba(16,185,129,0.1);"><i class="fas fa-check-shield"></i></div>
+                <div>
+                    <div class="stat-value" id="verifiedCount">0</div>
+                    <div class="stat-label">Verified</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon" style="color:#fbbf24; background:rgba(251,191,36,0.1);"><i class="fas fa-user-lock"></i></div>
+                <div>
+                    <div class="stat-value" id="personalCount">0</div>
+                    <div class="stat-label">Personal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="verified">Verified Scripts</button>
+            <button class="tab-btn" data-tab="personal">Personal Scripts</button>
+        </div>
+
+        <!-- Grid -->
+        <div id="scriptsGrid" class="scripts-grid">
+            <!-- Scripts akan di-render disini via JS -->
+        </div>
+    </div>
+
+    <!-- Modal Editor -->
+    <div id="scriptModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="modalTitle" class="modal-title">Create New Script</h3>
+            
+            <div class="form-group">
+                <label>Script Title</label>
+                <input type="text" id="scriptTitle" placeholder="e.g. Infinite Yield" class="input-glass">
+            </div>
+            
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" id="scriptDescription" placeholder="Short description..." class="input-glass">
+            </div>
+
+            <div class="form-group">
+                <label>Script Content (Lua)</label>
+                <textarea id="scriptContent" rows="12" placeholder="print('Hello World')" class="input-glass" style="font-family: var(--font-mono); font-size: 0.85rem;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1rem;">
+                <button id="modalCancelBtn" class="btn-outline">Cancel</button>
+                <button id="modalSaveBtn" class="btn-primary">Save Script</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <script type="module">
+        // --- 1. LOGIC UTAMA ---
+
+        // Mock Data Awal
+        let scriptsData = [
+            { id: 1, title: "Dark Dex", description: "Advanced decompiler and script explorer.", content: "loadstring(game:HttpGet('...'))()", verified: true, author: "Beulrock" },
+            { id: 2, title: "Remote Spy", description: "Monitor and spoof remote fire events.", content: "print('Spy loaded')", verified: true, author: "Beulrock" },
+            { id: 3, title: "My Farm Script", description: "Auto farm for private game.", content: "-- Farm logic here", verified: false, author: "User" }
+        ];
+
+        let currentTab = 'verified';
+        let editingId = null;
+
+        // Fungsi Helper: Toast Notification (Pengganti Alert)
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                background: rgba(20, 20, 23, 0.95);
+                backdrop-filter: blur(10px);
+                border-left: 4px solid ${type === 'success' ? '#10b981' : '#ef4444'};
+                padding: 16px 24px;
+                border-radius: 8px;
+                color: white;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                display: flex; align-items: center; gap: 10px;
+                font-size: 0.9rem;
+                animation: slideIn 0.3s forwards;
+            `;
+            toast.innerHTML = `<span>${type === 'success' ? '✔' : '✖'}</span> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        // Render Scripts
+        function renderScripts() {
+            const grid = document.getElementById('scriptsGrid');
+            const filtered = scriptsData.filter(s => currentTab === 'verified' ? s.verified : !s.verified);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666; border: 1px dashed #333; border-radius: 16px;">
+                    <i class="fas fa-ghost" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <p>No scripts found in this category.</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(s => `
+                <div class="script-card">
+                    <div class="script-header">
+                        ${s.verified ? '<div class="verified-badge"><i class="fas fa-check"></i> Verified</div>' : ''}
+                    </div>
+                    <div class="script-body">
+                        <div class="script-title">
+                            ${s.title}
+                            <small style="font-size:0.75rem; color:#666; font-weight:400;">v1.0</small>
+                        </div>
+                        <div class="script-desc">${s.description}</div>
+                        <div class="script-meta">
+                            <span><i class="fas fa-user"></i> ${s.author}</span>
+                            <span><i class="fas fa-code"></i> Lua</span>
+                        </div>
+                        <div class="script-actions">
+                            <button class="btn-action btn-execute" data-id="${s.id}">
+                                <i class="fas fa-play"></i> Execute
+                            </button>
+                            <button class="btn-action btn-edit" data-id="${s.id}">
+                                <i class="fas fa-pen"></i>
+                            </button>
+                            ${!s.verified ? `
+                            <button class="btn-action btn-delete" data-id="${s.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateStats();
+            attachCardEvents();
+        }
+
+        // Update Stats Numbers
+        function updateStats() {
+            document.getElementById('totalScripts').innerText = scriptsData.length;
+            document.getElementById('verifiedCount').innerText = scriptsData.filter(s => s.verified).length;
+            document.getElementById('personalCount').innerText = scriptsData.filter(s => !s.verified).length;
+        }
+
+        // Event Listeners Card Buttons
+        function attachCardEvents() {
+            document.querySelectorAll('.btn-execute').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.closest('.btn-execute').dataset.id);
+                    const script = scriptsData.find(s => s.id === id);
+                    if(script) {
+                        showToast(`Executing: ${script.title}`, 'success');
+                        // Logic inject asli disini
+                    }
+                });
+            });
+
+            document.querySelectorAll('.btn-edit').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.closest('.btn-edit').dataset.id);
+                    openModal(id);
+                });
+            });
+
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.closest('.btn-delete').dataset.id);
+                    if(confirm('Are you sure you want to delete this script?')) {
+                        scriptsData = scriptsData.filter(s => s.id !== id);
+                        renderScripts();
+                        showToast('Script deleted', 'error');
+                    }
+                });
+            });
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('scriptModal');
+        const modalTitle = document.getElementById('modalTitle');
+
+        function openModal(id = null) {
+            editingId = id;
+            const script = scriptsData.find(s => s.id === id);
+            
+            if(script) {
+                modalTitle.innerText = 'Edit Script';
+                document.getElementById('scriptTitle').value = script.title;
+                document.getElementById('scriptDescription').value = script.description;
+                document.getElementById('scriptContent').value = script.content;
+            } else {
+                modalTitle.innerText = 'Create New Script';
+                document.getElementById('scriptTitle').value = '';
+                document.getElementById('scriptDescription').value = '';
+                document.getElementById('scriptContent').value = '';
+            }
+            modal.classList.add('active');
+        }
+
+        document.getElementById('createScriptBtn').addEventListener('click', () => openModal(null));
+        
+        document.getElementById('modalCancelBtn').addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        document.getElementById('modalSaveBtn').addEventListener('click', () => {
+            const title = document.getElementById('scriptTitle').value.trim();
+            const desc = document.getElementById('scriptDescription').value.trim();
+            const content = document.getElementById('scriptContent').value;
+
+            if(!title || !content) {
+                showToast('Title and Content are required', 'error');
+                return;
+            }
+
+            if(editingId) {
+                // Update
+                const idx = scriptsData.findIndex(s => s.id === editingId);
+                scriptsData[idx].title = title;
+                scriptsData[idx].description = desc;
+                scriptsData[idx].content = content;
+                showToast('Script updated successfully');
+            } else {
+                // Create
+                scriptsData.push({
+                    id: Date.now(),
+                    title: title,
+                    description: desc,
+                    content: content,
+                    verified: false,
+                    author: "You"
+                });
+                showToast('Script created successfully');
+            }
+            
+            modal.classList.remove('active');
+            renderScripts();
+        });
+
+        // Tab Switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentTab = btn.dataset.tab;
+                renderScripts();
+            });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast('Logging out...', 'success');
+            setTimeout(() => window.location.href = 'login.html', 1500);
+        });
+
+        // Init
+        renderScripts();
+
+        // Animasi CSS untuk Toast
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }`;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>

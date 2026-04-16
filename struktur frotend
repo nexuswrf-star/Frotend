@@ -1,0 +1,19 @@
+beulrock-ss-frontend/
+├── index.html
+├── login.html
+├── register.html
+├── home.html
+├── dashboard.html
+├── admin.html
+├── games.html
+├── executor.html
+├── style.css
+├── js/
+│   ├── utils.js          # Helper functions (token, fetch, dll)
+│   ├── auth.js           # Login & register logic
+│   ├── dashboard.js      # Dashboard logic
+│   ├── admin.js          # Admin panel logic
+│   ├── games.js          # Games page logic
+│   ├── index.js          #
+│   └── executor.js       # Executor page logic
+└── assets/ (optional)

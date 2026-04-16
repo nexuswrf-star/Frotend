@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Beulrock SS - #1 Roblox Whitelist & Script Executor. Lifetime access, multi-agent, game backdoors.">
+    <meta name="keywords" content="Roblox executor, Roblox whitelist, Beulrock, script executor, Roblox cheat">
+    <meta name="author" content="Beulrock SS">
+    <meta name="theme-color" content="#dc2626">
+    <title>Beulrock SS | Ultimate Roblox Whitelist</title>
+    
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CSS Tambahan Khusus Landing Page -->
+    <style>
+        /* Body Setup untuk Background Skull */
+        body {
+            background-color: var(--bg-body);
+        }
+        
+        body.bg-image-enabled {
+            background-image: url('f5c57c5f-0209-4292-b7e8-f30aa3d705ab.jpg'), var(--gradient-bg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: hard-light;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(220, 38, 38, 0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- FEATURES GRID --- */
+        .features-section {
+            padding: 6rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            background: rgba(220, 38, 38, 0.1);
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin-left: auto; margin-right: auto;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- PRICING --- */
+        .pricing-section {
+            padding: 6rem 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .price-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2rem;
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        /* Popular Badge */
+        .price-card.popular {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px rgba(220, 38, 38, 0.2);
+            background: rgba(220, 38, 38, 0.05);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -15px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+        }
+
+        .price-tag {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin: 1.5rem 0;
+        }
+        .price-tag span {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .price-list {
+            list-style: none;
+            margin: 2rem 0;
+            flex-grow: 1;
+        }
+        .price-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e6;
+            font-size: 0.95rem;
+        }
+        .price-list li i { color: var(--primary); }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials {
+            padding: 6rem 0;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 1rem;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Hide scrollbar Firefox */
+        }
+        .testimonial-slider::-webkit-scrollbar { display: none; }
+
+        .testimonial-card {
+            flex: 0 0 350px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            scroll-snap-align: center;
+        }
+        .stars { color: #fbbf24; margin-bottom: 1rem; }
+        .testimonial-text {
+            font-style: italic;
+            color: #e2e8f0;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .testimonial-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .avatar-circle {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #333, #000);
+            border-radius: 50%;
+            border: 1px solid var(--primary);
+            display: grid; place-items: center; color: white;
+        }
+
+        /* --- FAQ --- */
+        .faq-section {
+            padding: 6rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .faq-question:hover { background: rgba(255,255,255,0.03); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+            color: var(--text-muted);
+        }
+        .faq-answer.open {
+            padding-bottom: 1.5rem;
+            max-height: 200px; /* Approx height */
+        }
+        .faq-toggle { transition: 0.3s; }
+        .faq-toggle.rotate { transform: rotate(180deg); color: var(--primary); }
+
+        /* --- CTA FOOTER --- */
+        .cta-section {
+            padding: 6rem 1rem;
+            text-align: center;
+            background: linear-gradient(180deg, transparent, rgba(220,38,38,0.1));
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .pricing-grid { flex-direction: column; align-items: center; }
+            .price-card { width: 100%; max-width: 400px; }
+        }
+    </style>
+</head>
+<body class="bg-image-enabled">
+    <div class="container">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-skull" style="color:var(--primary); margin-right:10px;"></i> BEULROCK
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="login.html" class="btn-outline">Login</a>
+                <a href="register.html" class="btn-primary">Get Access</a>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div style="position: relative; z-index: 10;">
+                <div style="font-size: 0.9rem; font-weight: 700; color: #ef4444; letter-spacing: 2px; margin-bottom: 1rem; text-transform: uppercase;">
+                    <i class="fas fa-bolt"></i> Version 2.0 Is Live
+                </div>
+                <h1>Dominate The<br>Game</h1>
+                <p>
+                    The most advanced Roblox Whitelist & Script Executor. 
+                    Lifetime access, game backdoors, and powerful C2 multi-agent system.
+                </p>
+                <div class="hero-btns">
+                    <a href="register.html" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                        Start Now <i class="fas fa-arrow-right" style="margin-left:8px;"></i>
+                    </a>
+                    <a href="#pricing" class="btn-outline" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                        View Plans
+                    </a>
+                </div>
+                
+                <!-- Trusted By -->
+                <div style="margin-top: 4rem; border-top: 1px solid var(--border-light); padding-top: 2rem;">
+                    <p style="font-size: 0.8rem; color: #555; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px;">Trusted by 10,000+ Users</p>
+                    <div style="display: flex; gap: 2rem; justify-content: center; color: var(--text-muted); opacity: 0.6; font-size: 1.5rem;">
+                        <i class="fab fa-discord"></i>
+                        <i class="fas fa-gamepad"></i>
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS HIGHLIGHT -->
+        <div class="stats-grid" style="margin-top: 0;">
+            <div class="stat-card">
+                <h3>Active Users</h3>
+                <div class="value" style="color:var(--primary)">10,000+</div>
+            </div>
+            <div class="stat-card">
+                <h3>Supported Games</h3>
+                <div class="value">500+</div>
+            </div>
+            <div class="stat-card">
+                <h3>System Uptime</h3>
+                <div class="value">99.9%</div>
+            </div>
+            <div class="stat-card">
+                <h3>Executions</h3>
+                <div class="value">2M+</div>
+            </div>
+        </div>
+
+        <!-- FEATURES SECTION -->
+        <section id="features" class="features-section">
+            <div class="section-title">
+                <h2>Why Beulrock SS?</h2>
+                <p>We provide the ultimate toolset for your Roblox experience.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-infinity"></i>
+                    <h3>Lifetime Access</h3>
+                    <p>One-time payment. No monthly fees. Your access never expires.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Multi-Agent System</h3>
+                    <p>Control multiple accounts remotely. Automate tasks with our C2 panel.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-door-open"></i>
+                    <h3>Game Backdoors</h3>
+                    <p>Instant access to pre-installed backdoors on popular games.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-terminal"></i>
+                    <h3>Powerful Executor</h3>
+                    <p>Execute complex Lua and JS scripts with zero lag or detection.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-secret"></i>
+                    <h3>Undetected</h3>
+                    <p>Our unique injection methods bypass standard anti-cheat systems.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated support team ready to assist you on Discord.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section id="pricing" class="pricing-section">
+            <div class="section-title">
+                <h2>Choose Your Plan</h2>
+                <p>Simple, transparent pricing. No hidden fees.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Basic -->
+                <div class="price-card">
+                    <h3>Basic</h3>
+                    <div class="price-tag">$25 <span>/lifetime</span></div>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Perfect for starters.</p>
+                    <ul class="price-list">
+                        <li><i class="fas fa-check"></i> Basic Whitelist</li>
+                        <li><i class="fas fa-check"></i> 1 Agent</li>
+                        <li><i class="fas fa-check"></i> Standard Executor</li>
+                        <li><i class="fas fa-check"></i> Community Support</li>
+                        <li style="opacity:0.5; text-decoration:line-through;">Game Backdoors</li>
+                    </ul>
+                    <a href="register.html" class="btn-outline" style="width:100%; text-align:center;">Get Basic</a>
+                </div>
+
+                <!-- Premium (Popular) -->
+                <div class="price-card popular">
+                    <div class="popular-tag">Most Popular</div>
+                    <h3>Premium</h3>
+                    <div class="price-tag" style="color:var(--primary);">$50 <span>/lifetime</span></div>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Best value for power users.</p>
+                    <ul class="price-list">
+                        <li><i class="fas fa-check"></i> Premium Whitelist</li>
+                        <li><i class="fas fa-check"></i> 5 Agents</li>
+                        <li><i class="fas fa-check"></i> Advanced Executor</li>
+                        <li><i class="fas fa-check"></i> <strong>Game Backdoors</strong></li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                    </ul>
+                    <a href="register.html" class="btn-primary" style="width:100%; text-align:center;">Get Premium</a>
+                </div>
+
+                <!-- Ultimate -->
+                <div class="price-card">
+                    <h3>Ultimate</h3>
+                    <div class="price-tag">$100 <span>/lifetime</span></div>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">For developers & resellers.</p>
+                    <ul class="price-list">
+                        <li><i class="fas fa-check"></i> Ultimate Whitelist</li>
+                        <li><i class="fas fa-check"></i> <strong>Unlimited Agents</strong></li>
+                        <li><i class="fas fa-check"></i> Custom API Access</li>
+                        <li><i class="fas fa-check"></i> Reseller Panel</li>
+                        <li><i class="fas fa-check"></i> Dedicated Manager</li>
+                    </ul>
+                    <a href="register.html" class="btn-outline" style="width:100%; text-align:center;">Get Ultimate</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonials">
+            <div class="section-title">
+                <h2>User Reviews</h2>
+                <p>See what our community says about us.</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Absolutely insane executor. The backdoor system on Blox Fruits is a game changer. Beulrock is the real deal."</p>
+                    <div class="testimonial-user">
+                        <div class="avatar-circle">JD</div>
+                        <div><strong>John Doe</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Premium User</span></div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Best investment I made. Support is super fast and the UI is clean and dark themed just how I like it."</p>
+                    <div class="testimonial-user">
+                        <div class="avatar-circle">SA</div>
+                        <div><strong>Sarah Alex</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Ultimate User</span></div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Mobile executor works perfectly. I can manage my agents right from my phone. 10/10."</p>
+                    <div class="testimonial-user">
+                        <div class="avatar-circle">MK</div>
+                        <div><strong>Mike K.</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Whitelisted</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="faq-section">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is this safe to use?
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes, Beulrock SS uses advanced obfuscation techniques to ensure your account remains safe. We do not condone malicious use.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I use this on mobile?
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Our web-based dashboard is fully responsive and works on Android, iOS, and Desktop.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do I get started?
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    Simply purchase a plan, create your account, and link your Roblox ID. You will have access to the dashboard instantly.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you offer refunds?
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes, we offer refunds within 24 hours of purchase if the product does not work as described.
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="cta-section">
+            <h2 style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom:1rem;">Ready to dominate?</h2>
+            <p style="color:var(--text-muted); font-size:1.1rem; margin-bottom:2rem;">Join 10,000+ users who trust Beulrock SS.</p>
+            <a href="register.html" class="btn-primary" style="padding: 1rem 3rem; font-size:1.2rem;">
+                Get Started Now
+            </a>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <a href="#" style="color:var(--text-muted);">Terms of Service</a>
+                <a href="#" style="color:var(--text-muted);">Privacy Policy</a>
+                <a href="#" style="color:var(--text-muted);">Discord</a>
+                <a href="#" style="color:var(--text-muted);">Support</a>
+            </div>
+            <p>&copy; 2025 Beulrock SS. All rights reserved.</p>
+            <p style="font-size:0.75rem; color: #555; margin-top: 0.5rem;">
+                For educational purposes only. Not affiliated with Roblox Corporation.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const answer = btn.nextElementSibling;
+                const icon = btn.querySelector('.faq-toggle');
+                
+                // Toggle active class
+                answer.classList.toggle('open');
+                icon.classList.toggle('rotate');
+            });
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

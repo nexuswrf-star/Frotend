@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dashboard - Beulrock SS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style CSS Utama (Opsional) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CSS UPGRADE DARI PROMPT KAMU (THEMA MERAH / SKULL) -->
+    <style>
+        :root {
+            /* Variables Red/Dark Theme */
+            --primary-red: #dc2626;
+            --dark-red: #7f1d1d;
+            --bg-dark: #050000;
+            --bg-card: rgba(255,255,255,0.03);
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255,255,255,0.08);
+            --font-main: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            /* Background Gambar Skull */
+            background-image: url('f5c57c5f-0209-4292-b7e8-f30aa3d705ab.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: hard-light;
+            min-height: 100vh;
+        }
+
+        /* Overlay gelap biar background tidak terlalu terang */
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            position: sticky; top: 0;
+            background: rgba(5, 0, 0, 0.8);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #cbd5e6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #a78bfa;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #dc2626;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-primary:hover { transform: scale(1.05); }
+
+        /* --- DASHBOARD LAYOUT --- */
+        .dashboard-layout {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .plan-badge {
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            padding: 0.2rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .nav-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8b92a8;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.75rem;
+            color: #cbd5e6;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .nav-item i {
+            width: 1.25rem;
+            font-size: 1rem;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            background: rgba(220, 38, 38, 0.2);
+            color: white;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1;
+        }
+
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .date-badge {
+            background: rgba(220, 38, 38, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+        }
+
+        /* --- STATS GRID --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary-red);
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* --- EXECUTOR SYSTEM (ADD ON) --- */
+        .executor-section {
+            background: rgba(20, 0, 0, 0.4);
+            border: 1px solid #330000;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Left: Control Panel */
+        .executor-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .custom-select {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .inject-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        
+        .inject-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.5);
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: rgba(255,255,255,0.2);
+            transition: width 0.1s linear;
+        }
+
+        /* Right: Terminal Window */
+        .terminal-window {
+            background: #000;
+            border: 1px solid #330000;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #00ffcc;
+            height: 200px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #222;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* --- CARDS & GAMES --- */
+        .card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .filters-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.25rem;
+            border-radius: 20px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #8b92a8;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            color: white;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #dc2626;
+            box-shadow: 0 10px 30px -8px rgba(0,0,0,0.3);
+        }
+
+        .game-img {
+            height: 140px;
+            background: linear-gradient(135deg, #1e1e2e, #2a2a3a);
+            position: relative;
+        }
+
+        .backdoor-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #dc2626;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .game-info {
+            padding: 1rem;
+        }
+
+        .join-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .join-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+            .executor-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        /* --- TOAST --- */
+        #toast-container {
+            position: fixed;
+            bottom: 24px; right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: rgba(20, 20, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid #dc2626;
+            padding: 16px 24px;
+            border-radius: 8px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: slideIn 0.3s forwards;
+            display: flex; align-items: center; gap: 10px;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">BEULROCK SS</div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="games.html">Games</a>
+                <a href="#" id="logoutBtn" class="btn-outline">Logout</a>
+            </div>
+        </nav>
+
+        <div class="dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>BEULROCK SS</h3>
+                    <div class="plan-badge" id="planBadge">FREE</div>
+                </div>
+                <div class="sidebar-nav">
+                    <div class="nav-group">
+                        <div class="nav-group-title">SYSTEM</div>
+                        <a href="#" class="nav-item active"><i class="fas fa-tachometer-alt"></i> Overview</a>
+                        <a href="scripts.html" class="nav-item"><i class="fas fa-cloud-upload-alt"></i> Script Cloud</a>
+                        <a href="#" class="nav-item"><i class="fas fa-server"></i> Status</a>
+                    </div>
+                    <div class="nav-group">
+                        <div class="nav-group-title">ACCOUNT</div>
+                        <a href="#" class="nav-item"><i class="fas fa-shield-alt"></i> Whitelist</a>
+                        <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+                    </div>
+                </div>
+                <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div style="font-size: 0.7rem; color: #8b92a8; text-align: center;">
+                        BEULROCK SS v2.0<br>DARK EDITION
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                
+                <!-- Stats Row -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Whitelist Tier</h3>
+                        <div class="value" id="whitelistTier">Basic</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Executions</h3>
+                        <div class="value" id="execCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Days Active</h3>
+                        <div class="value" id="daysActive">1</div>
+                    </div>
+                </div>
+
+                <!-- EXECUTOR SYSTEM (NEW ADDITION) -->
+                <div class="executor-section">
+                    <div class="executor-controls">
+                        <div class="control-group">
+                            <label>Target Process</label>
+                            <select id="processSelect" class="custom-select">
+                                <option value="" disabled selected>Select process...</option>
+                                <option value="roblox">RobloxPlayerBeta.exe</option>
+                                <option value="minecraft">Minecraft.Windows.exe</option>
+                                <option value="gta5">GTA5.exe</option>
+                                <option value="csgo">cs2.exe</option>
+                            </select>
+                        </div>
+                        <button id="injectBtn" class="inject-btn">
+                            <span class="progress-fill" id="progressFill"></span>
+                            <i class="fas fa-microchip" style="margin-right:8px;"></i> INJECT
+                        </button>
+                    </div>
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <span>SYSTEM OUTPUT</span>
+                            <button onclick="document.getElementById('consoleOutput').innerHTML = ''" style="background:none; border:none; color:#666; cursor:pointer;">CLEAR</button>
+                        </div>
+                        <div id="consoleOutput">
+                            [SYSTEM] Beulrock SS v2.0 Loaded.<br>
+                            [INFO] Waiting for target...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Games Grid -->
+                <div class="filters-bar">
+                    <h3 style="margin:0;">Available Games</h3>
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="premium">Backdoor</button>
+                    </div>
+                </div>
+
+                <div id="gamesGrid" class="games-grid">
+                    <div class="loading">Loading games...</div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <!-- Script -->
+    <script src="js/utils.js"></script>
+    <script type="module">
+        import { showToast, logout } from './js/utils.js';
+
+        // --- 1. DATA GAMES ---
+        const gamesData = [
+            { id: 1, name: 'Blox Fruits', backdoor_installed: true, current_players: 1500, plan: 'premium' },
+            { id: 2, name: 'Pet Simulator 99', backdoor_installed: true, current_players: 2000, plan: 'premium' },
+            { id: 3, name: 'Brookhaven RP', backdoor_installed: false, current_players: 3000, plan: 'free' },
+            { id: 4, name: 'Tower of Hell', backdoor_installed: false, current_players: 1200, plan: 'free' },
+            { id: 5, name: 'Da Hood', backdoor_installed: true, current_players: 800, plan: 'premium' },
+            { id: 6, name: 'Murder Mystery 2', backdoor_installed: true, current_players: 2500, plan: 'premium' }
+        ];
+
+        // --- 2. LOGIC INJECTOR (EXECUTOR SYSTEM) ---
+        const injectBtn = document.getElementById('injectBtn');
+        const progressFill = document.getElementById('progressFill');
+        const processSelect = document.getElementById('processSelect');
+        const consoleOutput = document.getElementById('consoleOutput');
+
+        injectBtn.addEventListener('click', () => {
+            const process = processSelect.value;
+            if (!process) {
+                showToast('Please select a process!', 'error');
+                return;
+            }
+
+            // UI Loading
+            injectBtn.disabled = true;
+            injectBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> INJECTING...';
+            
+            // Simulasi Progress
+            let width = 0;
+            const interval = setInterval(() => {
+                width++;
+                progressFill.style.width = width + '%';
+                
+                // Log
+                if (width === 30) log(`[${new Date().toLocaleTimeString()}] Bypassing anticheat...`);
+                if (width === 60) log(`[${new Date().toLocaleTimeString()}] Hooking process...`);
+                if (width === 100) {
+                    clearInterval(interval);
+                    injectBtn.innerHTML = '<i class="fas fa-check"></i> INJECTED';
+                    injectBtn.style.background = '#10b981'; // Green
+                    showToast('Injection Successful!', 'success');
+                    log(`[${new Date().toLocaleTimeString()}] Injection Complete.`);
+                }
+            }, 30); // Speed
+        });
+
+        // Helper Log
+        function log(msg) {
+            const line = document.createElement('div');
+            line.innerText = msg;
+            consoleOutput.appendChild(line);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // --- 3. LOGIC GAMES ---
+        function renderGames(filter = 'all') {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+
+            const filtered = gamesData.filter(g => {
+                if (filter === 'premium') return g.backdoor_installed;
+                if (filter === 'free') return !g.backdoor_installed;
+                return true;
+            });
+
+            filtered.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-img">
+                        ${game.backdoor_installed ? '<div class="backdoor-badge">🔥</div>' : ''}
+                    </div>
+                    <div class="game-info">
+                        <h3 style="font-size:1.1rem; margin-bottom:0.5rem; color:white;">${game.name}</h3>
+                        <p style="font-size:0.8rem; color:#8b92a8; margin-bottom:1rem;">Status: ${game.backdoor_installed ? 'Active' : 'Waiting'}</p>
+                        <button class="join-btn" onclick="alert('Joined ${game.name}')">
+                            ${game.backdoor_installed ? 'Inject Payload' : 'Join Game'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Click Handlers
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderGames(btn.dataset.filter);
+            });
+        });
+
+        // Initial Render
+        renderGames();
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            logout();
+        });
+
+    </script>
+</body>
+</html>

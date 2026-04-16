@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Games - Beulrock SS</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- CSS Khusus Halaman Games -->
+    <style>
+        body {
+            background-color: var(--bg-body);
+        }
+
+        /* Background Skull */
+        body.bg-image-enabled {
+            background-image: url('f5c57c5f-0209-4292-b7e8-f30aa3d705ab.jpg'), var(--gradient-bg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: hard-light;
+        }
+
+        /* Main Layout */
+        .dashboard-layout {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Sidebar (Copy from Dashboard/Home) */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            height: calc(100vh - 140px);
+            position: sticky; top: 100px;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            display: flex; flex-direction: column;
+        }
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(220, 38, 38, 0.15), transparent);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+        
+        /* Main Content Header */
+        .games-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        
+        .games-title h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+            outline: none;
+        }
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            overflow-x: auto;
+        }
+        .filter-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+        .filter-tab:hover { color: white; }
+        .filter-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Game Card Design */
+        .game-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+
+        /* Card Image */
+        .game-banner {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            /* Gradient Overlay */
+            background-image: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.8));
+        }
+        
+        .status-badge {
+            position: absolute;
+            top: 12px; left: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex; align-items: center; gap: 6px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .status-badge.online { color: #10b981; }
+        .status-badge.offline { color: #ef4444; }
+        
+        .dot {
+            width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .backdoor-badge {
+            position: absolute;
+            top: 12px; right: 12px;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .game-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .join-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-light);
+            color: white;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .join-btn:hover {
+            background: white;
+            color: black;
+            border-color: white;
+        }
+
+        .join-btn.backdoor {
+            background: var(--gradient-primary);
+            border: none;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+        .join-btn.backdoor:hover {
+            filter: brightness(1.1);
+            color: white;
+            background: var(--gradient-primary); /* Tetap gradient */
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .dashboard-layout { flex-direction: column; }
+            .sidebar { width: 100%; display: none; } /* Sembunyikan sidebar di mobile, atau jadikan hamburger */
+            .games-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="bg-image-enabled">
+    <div class="container">
+        <nav class="navbar">
+            <a href="dashboard.html" class="logo">
+                <i class="fas fa-skull" style="color:var(--primary); margin-right:10px;"></i> BEULROCK
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="games.html" class="active">Games</a>
+                <a href="executor.html">Executor</a>
+                <a href="#" id="logoutBtn" class="btn-outline">Logout</a>
+            </div>
+        </nav>
+
+        <div class="dashboard-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3 style="font-size:1.2rem; font-weight:700; color:white;">BEULROCK SS</h3>
+                    <div class="plan-badge" style="background:var(--primary); color:white; padding:4px 10px; border-radius:20px; font-size:0.7rem; font-weight:700;">PREMIUM</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="dashboard.html" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+                    <a href="home.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+                    <a href="games.html" class="nav-item active"><i class="fas fa-gamepad"></i> Game Library</a>
+                    <a href="executor.html" class="nav-item"><i class="fas fa-terminal"></i> Executor</a>
+                    <a href="scripts.html" class="nav-item"><i class="fas fa-cloud-upload-alt"></i> Scripts</a>
+                    
+                    <div class="nav-group-title" style="margin-top:1.5rem; font-size:0.7rem; color:#666; font-weight:700;">ACCOUNT</div>
+                    <a href="whitelist.html" class="nav-item"><i class="fas fa-shield-alt"></i> Whitelist</a>
+                    <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="games-header">
+                    <div class="games-title">
+                        <h2>Supported Games</h2>
+                        <p style="color:var(--text-muted); margin-top:5px;">Browse our extensive library of supported experiences.</p>
+                    </div>
+                    
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="gameSearch" class="search-input" placeholder="Search game name...">
+                    </div>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All Games</button>
+                    <button class="filter-tab" data-filter="backdoor">Backdoors Only</button>
+                    <button class="filter-tab" data-filter="standard">Standard</button>
+                    <button class="filter-tab" data-filter="favorites">Favorites</button>
+                </div>
+
+                <!-- Games Grid -->
+                <div id="gamesGrid" class="games-grid">
+                    <!-- JS Inject Here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <script type="module">
+        // --- 1. DATA GAMES ---
+        const gamesData = [
+            { id: 1, name: 'Blox Fruits', players: 15420, max: 50000, status: 'online', backdoor: true, image: 'linear-gradient(135deg, #3b82f6, #2563eb)' },
+            { id: 2, name: 'Pet Simulator 99', players: 8900, max: 20000, status: 'online', backdoor: true, image: 'linear-gradient(135deg, #f59e0b, #d97706)' },
+            { id: 3, name: 'Brookhaven RP', players: 45000, max: 100000, status: 'online', backdoor: false, image: 'linear-gradient(135deg, #10b981, #059669)' },
+            { id: 4, name: 'Tower of Hell', players: 1200, max: 5000, status: 'online', backdoor: false, image: 'linear-gradient(135deg, #ef4444, #b91c1c)' },
+            { id: 5, name: 'Da Hood', players: 12000, max: 25000, status: 'online', backdoor: true, image: 'linear-gradient(135deg, #8b5cf6, #7c3aed)' },
+            { id: 6, name: 'Murder Mystery 2', players: 5600, max: 10000, status: 'online', backdoor: true, image: 'linear-gradient(135deg, #6366f1, #4f46e5)' },
+            { id: 7, name: 'Adopt Me!', players: 15000, max: 40000, status: 'offline', backdoor: false, image: 'linear-gradient(135deg, #ec4899, #db2777)' },
+            { id: 8, name: 'Arsenal', players: 3200, max: 5000, status: 'online', backdoor: false, image: 'linear-gradient(135deg, #64748b, #475569)' },
+            { id: 9, name: 'Blox Fruits (PVP)', players: 4500, max: 10000, status: 'online', backdoor: true, image: 'linear-gradient(135deg, #dc2626, #991b1b)' },
+        ];
+
+        let currentFilter = 'all';
+
+        // --- 2. RENDER FUNCTION ---
+        function renderGames(filterType = 'all', searchTerm = '') {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+
+            let filtered = gamesData.filter(game => {
+                // Filter by Tab
+                if (filterType === 'backdoor' && !game.backdoor) return false;
+                if (filterType === 'standard' && game.backdoor) return false;
+                if (filterType === 'favorites') return false; // Mock logic
+                
+                // Filter by Search
+                if (searchTerm && !game.name.toLowerCase().includes(searchTerm.toLowerCase())) return false;
+                
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #666; border: 1px dashed #333; border-radius: 16px;">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>No games found matching your criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                
+                // Format players
+                const formattedPlayers = new Intl.NumberFormat().format(game.players);
+
+                card.innerHTML = `
+                    <div class="game-banner" style="background-image: ${game.image};">
+                        <div class="status-badge ${game.status}">
+                            <div class="dot"></div> ${game.status.toUpperCase()}
+                        </div>
+                        ${game.backdoor ? '<div class="backdoor-badge"><i class="fas fa-ghost"></i> BACKDOOR</div>' : ''}
+                    </div>
+                    <div class="game-body">
+                        <div class="game-title">${game.name}</div>
+                        <div class="game-stats">
+                            <span><i class="fas fa-users"></i> ${formattedPlayers} Playing</span>
+                            <span><i class="fas fa-server"></i> US-East</span>
+                        </div>
+                        <button class="join-btn ${game.backdoor ? 'backdoor' : ''}" data-id="${game.id}">
+                            ${game.backdoor ? 'Inject Now' : 'Join Server'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Attach Events
+            document.querySelectorAll('.join-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.target.dataset.id;
+                    const game = gamesData.find(g => g.id == id);
+                    if (game) {
+                        showToast(`Connecting to ${game.name}...`, 'success');
+                    }
+                });
+            });
+        }
+
+        // --- 3. EVENT LISTENERS ---
+        
+        // Search Input
+        document.getElementById('gameSearch').addEventListener('input', (e) => {
+            renderGames(currentFilter, e.target.value);
+        });
+
+        // Filter Tabs
+        document.querySelectorAll('.filter-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                currentFilter = btn.dataset.filter;
+                const searchValue = document.getElementById('gameSearch').value;
+                renderGames(currentFilter, searchValue);
+            });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast('Logging out...', 'success');
+            setTimeout(() => window.location.href = 'login.html', 1000);
+        });
+
+        // --- 4. HELPER: TOAST ---
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                background: ${type === 'success' ? 'rgba(16, 185, 129, 0.95)' : 'rgba(239, 68, 68, 0.95)'};
+                backdrop-filter: blur(10px);
+                padding: 16px 24px;
+                border-radius: 8px;
+                color: white;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                display: flex; align-items: center; gap: 10px;
+                font-size: 0.9rem;
+                animation: slideIn 0.3s forwards;
+            `;
+            toast.innerHTML = `<span>${type === 'success' ? '✔' : '✖'}</span> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        // Init
+        renderGames();
+
+        // Animation CSS
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `@keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }`;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>

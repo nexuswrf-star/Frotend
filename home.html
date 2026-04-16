@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Home - Beulrock SS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- CSS Tambahan Khusus Halaman Home -->
+    <style>
+        body {
+            background-color: var(--bg-body);
+        }
+
+        /* Aktifkan Background Skull & Overlay */
+        body.bg-image-enabled {
+            background-image: url('f5c57c5f-0209-4292-b7e8-f30aa3d705ab.jpg'), var(--gradient-bg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: hard-light;
+        }
+
+        /* Home Layout Wrapper */
+        .home-layout {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Sidebar Overrides (Khusus Home) */
+        .sidebar {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            height: calc(100vh - 140px);
+        }
+        
+        .sidebar-header h3 {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .plan-badge {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 700;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(220, 38, 38, 0.15), transparent);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Review Preview Section */
+        .review-preview {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-light);
+        }
+        .stars { color: #fbbf24; font-size: 0.8rem; margin: 5px 0; }
+
+        /* Main Content Styles */
+        .welcome-section {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            margin-bottom: 2rem; padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .welcome-text h1 {
+            font-size: 2.5rem; font-weight: 800;
+            background: var(--gradient-text);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            text-transform: uppercase;
+        }
+        
+        .date-badge {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Quick Stats Row */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card-small {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition-normal);
+        }
+        .stat-card-small:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .stat-card-small i {
+            font-size: 1.8rem; color: var(--primary);
+            margin-bottom: 0.5rem; display: block;
+            text-shadow: 0 0 15px rgba(220, 38, 38, 0.5);
+        }
+        .stat-card-small strong {
+            font-size: 1.8rem; font-weight: 800; color: white; display: block;
+        }
+        .stat-card-small small {
+            color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* Two Column Layout */
+        .two-columns {
+            display: grid; grid-template-columns: 1.2fr 0.8fr;
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+
+        .card-panel {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            height: 100%;
+            display: flex; flex-direction: column;
+        }
+        .card-panel h3 {
+            font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 1.2rem;
+            display: flex; align-items: center; gap: 10px;
+            border-bottom: 1px solid var(--border-light); padding-bottom: 10px;
+        }
+
+        /* Quick Picks List */
+        .quick-picks-list {
+            display: flex; flex-direction: column; gap: 0.75rem; flex-grow: 1;
+        }
+
+        .pick-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.8rem 1rem;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            transition: var(--transition-fast); cursor: pointer;
+        }
+        .pick-item:hover {
+            background: rgba(220, 38, 38, 0.1);
+            border-color: var(--primary);
+        }
+        .pick-info h4 { font-size: 0.95rem; font-weight: 600; color: white; margin: 0; }
+        .pick-info p { font-size: 0.75rem; color: var(--text-muted); margin: 2px 0 0 0; }
+        .pick-active {
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem; font-weight: 700;
+        }
+
+        /* Activity List */
+        .activity-list {
+            display: flex; flex-direction: column; gap: 0;
+        }
+        .activity-item {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .activity-item:last-child { border-bottom: none; }
+        
+        .activity-icon {
+            width: 36px; height: 36px;
+            background: rgba(220, 38, 38, 0.15);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(220, 38, 38, 0.2);
+        }
+        .activity-title { font-size: 0.9rem; font-weight: 600; color: white; }
+        .activity-time { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* Games Mini List */
+        .games-mini-grid {
+            display: flex; flex-direction: column; gap: 0.75rem;
+        }
+        .game-mini-item {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 0.5rem; border-radius: var(--radius-md);
+            cursor: pointer; transition: var(--transition-fast);
+        }
+        .game-mini-item:hover { background: rgba(255,255,255,0.03); }
+        
+        .game-mini-icon {
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, #1a0505, #000000);
+            border-radius: var(--radius-md);
+            display: grid; place-items: center;
+            border: 1px solid var(--border-light);
+        }
+        
+        .btn-view-all { text-align: center; margin-top: 1rem; }
+        .btn-view-all a {
+            color: var(--primary); text-decoration: none; font-size: 0.85rem; font-weight: 600;
+        }
+
+        /* Roblox Account Card */
+        .roblox-account-card {
+            background: linear-gradient(135deg, rgba(220,38,38,0.05), rgba(0,0,0,0.2));
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .home-layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; }
+            .two-columns { grid-template-columns: 1fr; }
+            .welcome-text h1 { font-size: 1.8rem; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-image-enabled">
+    <div class="container">
+        <nav class="navbar">
+            <a href="dashboard.html" class="logo">
+                <i class="fas fa-skull" style="color:var(--primary); margin-right:10px;"></i> BEULROCK
+            </a>
+            <div class="nav-links">
+                <a href="home.html" class="active">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="games.html">Games</a>
+                <a href="executor.html">Executor</a>
+                <a href="#" id="logoutBtn" class="btn-outline">Logout</a>
+            </div>
+        </nav>
+
+        <div class="home-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>BEULROCK SS</h3>
+                    <div class="plan-badge" id="planBadge">PREMIUM</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="home.html" class="nav-item active"><i class="fas fa-home"></i> Home Overview</a>
+                    
+                    <div class="nav-group-title" style="margin-top:1.5rem; font-size:0.7rem; color:#666; font-weight:700;">MANAGEMENT</div>
+                    <a href="scripts.html" class="nav-item"><i class="fas fa-cloud-upload-alt"></i> Script Cloud</a>
+                    <a href="executor.html" class="nav-item"><i class="fas fa-terminal"></i> Executor</a>
+                    <a href="games.html" class="nav-item"><i class="fas fa-gamepad"></i> Games List</a>
+                    
+                    <div class="nav-group-title" style="margin-top:1.5rem; font-size:0.7rem; color:#666; font-weight:700;">ACCOUNT</div>
+                    <a href="whitelist.html" class="nav-item"><i class="fas fa-shield-alt"></i> Whitelist</a>
+                    <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+                </nav>
+
+                <div class="review-preview">
+                    <p style="color:var(--text-muted); font-size:0.8rem; text-transform:uppercase; font-weight:600;">Rate Us</p>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div style="font-size:0.75rem; color:#888; margin-top:5px;">BeulrockUser #882</div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h1>Welcome, <span id="usernameDisplay">Beulrock</span></h1>
+                        <p style="color:var(--text-muted); margin-top:5px;">Your personal command center.</p>
+                    </div>
+                    <div class="date-badge" id="dateDisplay"></div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-card-small">
+                        <i class="fas fa-bolt"></i>
+                        <strong id="executorStat">0</strong>
+                        <small>Executions</small>
+                    </div>
+                    <div class="stat-card-small">
+                        <i class="fas fa-gamepad"></i>
+                        <strong id="gamesStat">0</strong>
+                        <small>Games</small>
+                    </div>
+                    <div class="stat-card-small">
+                        <i class="fas fa-code"></i>
+                        <strong id="scriptsStat">0</strong>
+                        <small>Scripts</small>
+                    </div>
+                </div>
+
+                <!-- Two Columns -->
+                <div class="two-columns">
+                    <!-- Quick Picks (Scripts) -->
+                    <div class="card-panel">
+                        <h3><i class="fas fa-bolt" style="color:var(--primary)"></i> Quick Picks</h3>
+                        <div class="quick-picks-list" id="quickPicksList">
+                            <!-- JS Injection -->
+                        </div>
+                        <div class="btn-view-all">
+                            <a href="executor.html">View All Scripts <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Activity Logs -->
+                    <div class="card-panel">
+                        <h3><i class="fas fa-history" style="color:var(--primary)"></i> Recent Activity</h3>
+                        <div class="activity-list" id="activityList">
+                            <!-- JS Injection -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Games Section -->
+                <div class="card-panel" style="margin-bottom:2rem;">
+                    <h3><i class="fas fa-gamepad" style="color:var(--primary)"></i> Popular Games</h3>
+                    <div class="games-mini-grid" id="gamesMiniList">
+                        <!-- JS Injection -->
+                    </div>
+                    <div class="btn-view-all">
+                        <a href="games.html">View Global Library <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Roblox Account -->
+                <div class="card-panel">
+                    <h3><i class="fas fa-user" style="color:var(--primary)"></i> Linked Account</h3>
+                    <div class="roblox-account-card" id="robloxAccountCard">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div style="display:flex; gap:15px; align-items:center;">
+                                <div style="width:40px; height:40px; background:#1a0505; border-radius:50%; border:1px solid #333; display:grid; place-items:center;">
+                                    <i class="fab fa-roblox" style="color:white;"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight:700; color:white;" id="robloxUsername">Not Linked</div>
+                                    <div style="font-size:0.75rem; color:#888;">UID: <span id="robloxUserId">—</span></div>
+                                </div>
+                            </div>
+                            <button id="updateWhitelistBtn" class="btn-outline" style="padding:6px 12px; font-size:0.8rem;">Manage</button>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <script type="module">
+        import { getToken, logout, api } from './js/utils.js';
+        import { requireAuth } from './js/utils.js';
+
+        requireAuth();
+
+        // Logout Handler
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            logout();
+        });
+
+        // Date Display
+        const dateDisplay = document.getElementById('dateDisplay');
+        if (dateDisplay) {
+            const now = new Date();
+            dateDisplay.innerText = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }).toUpperCase();
+        }
+
+        // Helper: Toast Notification
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                background: rgba(20, 20, 23, 0.95);
+                backdrop-filter: blur(10px);
+                border-left: 4px solid ${type === 'success' ? '#10b981' : '#ef4444'};
+                padding: 16px 24px;
+                border-radius: 8px;
+                color: white;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                display: flex; align-items: center; gap: 10px;
+                font-size: 0.9rem;
+                animation: slideIn 0.3s forwards;
+            `;
+            toast.innerHTML = `<span>${type === 'success' ? '✔' : '✖'}</span> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        // --- MOCK DATA ---
+        const user = { username: 'Beulrock', robloxUsername: 'BeulrockRBLX', robloxUserId: '9068621813' };
+        document.getElementById('usernameDisplay').innerText = user.username;
+        document.getElementById('robloxUsername').innerText = user.robloxUsername;
+        document.getElementById('robloxUserId').innerText = user.robloxUserId;
+
+        const quickPicks = [
+            { name: 'Infinite Yield V3', active: 120, type: 'script' },
+            { name: 'Dark Dex V2', active: 45, type: 'script' },
+            { name: 'Simple Spy', active: 20, type: 'script' }
+        ];
+
+        const activities = [
+            { title: 'Executed script in Blox Fruits', time: '2 hours ago', icon: 'fa-terminal' },
+            { title: 'Updated account details', time: '5 hours ago', icon: 'fa-user-cog' },
+            { title: 'Joined a backdoor server', time: '1 day ago', icon: 'fa-gamepad' },
+            { title: 'Redeemed Premium Key', time: '2 days ago', icon: 'fa-key' }
+        ];
+
+        const gamesMini = [
+            { id: 1, name: 'Blox Fruits', players: 15420 },
+            { id: 2, name: 'Pet Simulator 99', players: 8900 },
+            { id: 3, name: 'Brookhaven RP', players: 45000 },
+        ];
+
+        // --- RENDERING FUNCTIONS ---
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+        }
+
+        // Render Quick Picks
+        const quickPicksContainer = document.getElementById('quickPicksList');
+        if (quickPicksContainer) {
+            quickPicksContainer.innerHTML = quickPicks.map(pick => `
+                <div class="pick-item" data-type="${pick.type}" data-name="${pick.name}">
+                    <div class="pick-info">
+                        <h4>${escapeHtml(pick.name)}</h4>
+                        <p>Verified Script</p>
+                    </div>
+                    <div class="pick-active">${pick.active} Active</div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.pick-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const scriptName = item.querySelector('.pick-info h4')?.innerText || 'Script';
+                    showToast(`Executing: ${scriptName}`, 'success');
+                    setTimeout(() => window.location.href = 'executor.html', 500);
+                });
+            });
+        }
+
+        // Render Activities
+        const activityContainer = document.getElementById('activityList');
+        if (activityContainer) {
+            activityContainer.innerHTML = activities.map(act => `
+                <div class="activity-item">
+                    <div class="activity-icon"><i class="fas ${act.icon}"></i></div>
+                    <div class="activity-detail">
+                        <div class="activity-title">${escapeHtml(act.title)}</div>
+                        <div class="activity-time">${act.time}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Games Mini
+        const gamesContainer = document.getElementById('gamesMiniList');
+        if (gamesContainer) {
+            gamesContainer.innerHTML = gamesMini.map(game => `
+                <div class="game-mini-item" data-id="${game.id}" data-name="${escapeHtml(game.name)}">
+                    <div class="game-mini-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="game-mini-info">
+                        <div class="game-mini-name" style="color:white; font-weight:600;">${escapeHtml(game.name)}</div>
+                        <div class="game-mini-players">👥 ${game.players.toLocaleString()} Playing</div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.game-mini-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const gameName = item.querySelector('.game-mini-name').innerText;
+                    showToast(`Connecting to ${gameName}...`, 'success');
+                });
+            });
+        }
+
+        // Update Stats Counters with Animation
+        document.getElementById('executorStat')?.setAttribute('data-target', '127');
+        document.getElementById('gamesStat')?.setAttribute('data-target', '42');
+        document.getElementById('scriptsStat')?.setAttribute('data-target', '15');
+
+        setTimeout(() => {
+            ['executorStat', 'gamesStat', 'scriptsStat'].forEach(id => {
+                const el = document.getElementById(id);
+                const target = parseInt(el.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 20;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if(current >= target) {
+                        el.innerText = target;
+                        clearInterval(timer);
+                    } else {
+                        el.innerText = Math.floor(current);
+                    }
+                }, 30);
+            });
+        }, 100);
+
+        // Whitelist Button
+        document.getElementById('updateWhitelistBtn')?.addEventListener('click', () => {
+            window.location.href = 'whitelist.html';
+        });
+
+        // Add slideIn animation for Toast
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }`;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
